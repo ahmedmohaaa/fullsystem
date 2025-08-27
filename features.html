@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إدارة الأطباء والمواعيد</title>
+  <style>
+    :root {
+      --bg-color: #f0f0f0;
+      --text-color: #000;
+      --card-bg: #fff;
+      --primary-color: #007f91;
+      --secondary-color: #0a9396;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --primary-color: #0a9396;
+      --secondary-color: #94d2bd;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background-color: var(--card-bg);
+    }
+
+    .top-controls button, .top-controls a {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .top-controls button:hover, .top-controls a:hover {
+      background-color: var(--primary-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 20px;
+      border-right: 5px solid var(--primary-color);
+      border-radius: 8px;
+      background-color: rgba(0, 0, 0, 0.03);
+      animation: slideUp 1s ease forwards;
+    }
+
+    .section h3 {
+      color: var(--secondary-color);
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    td {
+      background-color: var(--card-bg);
+    }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .status.done {
+      background-color: #2a9d8f;
+      color: white;
+    }
+
+    .status.pending {
+      background-color: #e9c46a;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 24px;
+      }
+
+      .top-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      table, th, td {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>إدارة الأطباء والمواعيد</h1>
+  </header>
+
+  <div class="top-controls">
+    <button onclick="toggleMode()">🌓 الوضع الليلي / النهاري</button>
+    <a href="index.html">🏠 العودة إلى الصفحة الرئيسية</a>
+  </div>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>📅 جدول مواعيد الأطباء</h2>
+      <p>إليك نموذج لعرض المواعيد اليومية للأطباء حسب التخصص:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>الطبيب</th>
+            <th>التخصص</th>
+            <th>اليوم</th>
+            <th>الوقت</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>د. أحمد يوسف</td>
+            <td>باطنية</td>
+            <td>الأحد</td>
+            <td>10:00 - 12:00</td>
+            <td><span class="status done">تمت الزيارة</span></td>
+          </tr>
+          <tr>
+            <td>د. ليلى منصور</td>
+            <td>أطفال</td>
+            <td>الإثنين</td>
+            <td>12:00 - 2:00</td>
+            <td><span class="status pending">في الانتظار</span></td>
+          </tr>
+          <tr>
+            <td>د. هالة عمران</td>
+            <td>نسائية</td>
+            <td>الثلاثاء</td>
+            <td>3:00 - 5:00</td>
+            <td><span class="status done">تمت الزيارة</span></td>
+          </tr>
+          <tr>
+            <td>د. طارق النجار</td>
+            <td>جلدية</td>
+            <td>الأربعاء</td>
+            <td>9:00 - 11:00</td>
+            <td><span class="status pending">في الانتظار</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>📝 متابعة زيارات المرضى</h2>
+      <h3>الخطوات الأساسية التي يغطيها النظام:</h3>
+      <ul>
+        <li>ربط كل موعد بملف المريض إلكترونيًا.</li>
+        <li>تسجيل ملاحظات الطبيب أثناء الزيارة.</li>
+        <li>إمكانية طلب تحاليل أو أشعة أثناء الجلسة.</li>
+        <li>تحويل المريض لتخصص آخر في نفس النظام.</li>
+        <li>حفظ التقييم الطبي وخطة العلاج داخل الملف.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 العيادة الطبية - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+</body>
+</html>

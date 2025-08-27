@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظرة عامة عن العيادة</title>
+  <style>
+    :root {
+      --bg-color: #f0f0f0;
+      --text-color: #000;
+      --card-bg: #fff;
+      --primary-color: #007f91;
+      --secondary-color: #0a9396;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --primary-color: #0a9396;
+      --secondary-color: #94d2bd;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 30px;
+      background-color: var(--card-bg);
+    }
+
+    .top-controls button {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .top-controls button:hover {
+      background-color: var(--primary-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-top: 20px;
+      font-size: 26px;
+    }
+
+    p, ul {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    ul {
+      padding-right: 20px;
+    }
+
+    ul li::marker {
+      color: var(--primary-color);
+    }
+
+    .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: var(--primary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 16px;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      .nav-button {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+
+      .top-controls {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="main-title">نظرة عامة عن العيادة</h1>
+  </header>
+
+  <div class="top-controls">
+    <button onclick="toggleMode()">🌓 الوضع الليلي / النهاري</button>
+    <button onclick="toggleLanguage()">🌐 English / العربية</button>
+  </div>
+
+  <div class="container" id="content-ar">
+    <h2>عن العيادة</h2>
+    <p>
+      تعتبر العيادة مركزًا طبيًا متكاملاً يضم نخبة من الأطباء المتخصصين في مختلف المجالات، بالإضافة إلى وجود مختبر تحليلات طبية حديث، وقسم أشعة متقدم يشمل (X-Ray, CT, MRI, Ultrasound)، وإدارة وصيدلية ومحاسبة. يهدف المركز إلى تقديم خدمات طبية عالية الجودة بطريقة احترافية ومتكاملة.
+    </p>
+
+    <h2>الكوادر والأقسام</h2>
+    <ul>
+      <li>25 طبيب في تخصصات مختلفة (باطنية، أطفال، نسائية، جلدية، وغيرها).</li>
+      <li>مختبر تحاليل طبية متكامل وحديث.</li>
+      <li>قسم أشعة يحتوي على أحدث الأجهزة.</li>
+      <li>فريق إداري وفني وصيدلي مؤهل.</li>
+      <li>نظام محاسبي وإداري لتنظيم العمليات المالية والإدارية.</li>
+    </ul>
+
+    <h2>لماذا نحتاج إلى نظام متكامل؟</h2>
+    <p>
+      لتسهيل إدارة البيانات الطبية، وتقليل الأخطاء، وتحسين التواصل بين الأقسام، وتوفير وقت وجهد الأطباء والإدارة، نحتاج إلى نظام جاهز متكامل يدعم جميع العمليات الطبية والإدارية والتقنية في العيادة.
+    </p>
+
+    <div class="button-container">
+      <a class="nav-button" href="goals.html">🎯 أهداف المشروع</a>
+      <a class="nav-button" href="features.html">🛠️ متابعة المريض</a>
+      <a class="nav-button" href="cilc.html">💻 ادارة المعمل</a>
+      <a class="nav-button" href="ash.html">📋 قسم الاشعه</a>
+      <a class="nav-button" href="accouning.html">💰 الاقسام المالية</a>
+      <a class="nav-button" href="pharmacy.html">💰 ادارة الصيدليه</a>
+<a class="nav-button" href="char.html">💰 التقارير والاداره</a>    
+
+    </div>
+  </div>
+
+  <div class="container" id="content-en" style="display: none; direction: ltr;">
+    <h2>About the Clinic</h2>
+    <p>
+      The clinic is a comprehensive medical center that includes a team of highly qualified doctors across various specialties, in addition to a modern laboratory, an advanced radiology department (X-Ray, CT, MRI, Ultrasound), management, a pharmacy, and accounting. The goal is to provide high-quality, integrated healthcare services.
+    </p>
+
+    <h2>Departments and Staff</h2>
+    <ul>
+      <li>25 doctors in different specialties (Internal, Pediatrics, Gynecology, Dermatology, etc.).</li>
+      <li>Fully equipped medical laboratory.</li>
+      <li>Radiology section with the latest technology.</li>
+      <li>Qualified administrative, pharmacy, and technical staff.</li>
+      <li>Accounting and administrative systems to manage operations efficiently.</li>
+    </ul>
+
+    <h2>Why an Integrated System?</h2>
+    <p>
+      To simplify medical data management, reduce errors, improve interdepartmental communication, and save time and effort for both doctors and administrators, we need a ready-made integrated system to manage all operations efficiently.
+    </p>
+
+    <div class="button-container">
+      <a class="nav-button" href="goals.html">🎯 Project Goals</a>
+      <a class="nav-button" href="features.html">🛠️ Patient follow-up</a>
+      <a class="nav-button" href="cilc.html">💻 Laboratory management</a>
+      <a class="nav-button" href="ash.html">📋 X-rays</a>
+      <a class="nav-button" href="accouning.html">💰 Financial Terms</a>
+    <a class="nav-button" href="pharmacy.html"> pharmacy</a>
+<a class="nav-button" href="char.html">💰 management and reports</a>    
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Medical Clinic - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function toggleLanguage() {
+      const ar = document.getElementById("content-ar");
+      const en = document.getElementById("content-en");
+      const title = document.getElementById("main-title");
+
+      if (ar.style.display === "none") {
+        ar.style.display = "block";
+        en.style.display = "none";
+        document.documentElement.setAttribute("lang", "ar");
+        document.documentElement.setAttribute("dir", "rtl");
+        title.textContent = "نظرة عامة عن العيادة";
+      } else {
+        ar.style.display = "none";
+        en.style.display = "block";
+        document.documentElement.setAttribute("lang", "en");
+        document.documentElement.setAttribute("dir", "ltr");
+        title.textContent = "Clinic Overview";
+      }
+    }
+  </script>
+
+</body>
+</html>

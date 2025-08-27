@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>قسم الأشعة - إدارة الفحوصات ورفع التقارير</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+  :root {
+    --primary-color: #007f91;
+    --secondary-color: #0a9396;
+    --success-color: #2a9d8f;
+    --danger-color: #e76f51;
+    --bg-color: #f0f6f8;
+    --card-bg: #ffffff;
+    --text-color: #222222;
+    --input-bg: #fff;
+    --border-color: #ddd;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    color: var(--text-color);
+  }
+
+  header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    padding: 35px 50px;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  h2 {
+    color: var(--primary-color);
+    font-size: 28px;
+    margin-bottom: 25px;
+    border-right: 6px solid var(--primary-color);
+    padding-right: 15px;
+    font-weight: 700;
+  }
+
+  /* جدول الطلبات */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 15px 12px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 17px;
+    transition: background-color 0.3s ease;
+  }
+
+  th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 700;
+  }
+
+  tbody tr:hover {
+    background-color: #e0f7fa;
+  }
+
+  .status-pending {
+    color: #ff9800;
+    font-weight: 700;
+  }
+  .status-done {
+    color: var(--success-color);
+    font-weight: 700;
+  }
+
+  /* نموذج الطلب */
+  form {
+    background-color: #f9fafb;
+    border-radius: 10px;
+    padding: 30px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  label {
+    flex: 1 0 150px;
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  select,
+  textarea {
+    flex: 2 0 280px;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 7px;
+    border: 1.8px solid var(--border-color);
+    background-color: var(--input-bg);
+    transition: border-color 0.3s ease;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 8px var(--primary-color);
+  }
+
+  input[type="file"] {
+    padding: 6px 0;
+  }
+
+  button.submit-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 700;
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.35s ease;
+    margin-top: 10px;
+  }
+
+  button.submit-btn:hover {
+    background-color: var(--primary-color);
+  }
+
+  /* عرض الصور */
+  .uploaded-files {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .uploaded-files img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1.5px solid var(--border-color);
+  }
+
+  .uploaded-files p {
+    font-weight: 600;
+    color: #555;
+  }
+
+  /* رسالة تأكيد */
+  .message {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--success-color);
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(50px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* الوضع الليلي */
+body.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}
+body.dark-mode header {
+  background-color: #1f1f1f;
+}
+body.dark-mode .container {
+  background-color: #1e1e1e;
+}
+body.dark-mode table th {
+  background-color: #333;
+}
+body.dark-mode table td {
+  background-color: #2a2a2a;
+  color: #eee;
+}
+body.dark-mode form {
+  background-color: #2a2a2a;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode .submit-btn,
+body.dark-mode .btn {
+  background-color: #444 !important;
+  color: #fff;
+}
+
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .container {
+      padding: 25px 20px;
+      margin: 20px;
+    }
+    .form-group {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    label, input, select, textarea {
+      flex: 1 0 100%;
+    }
+    .uploaded-files {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <span>قسم الأشعة - إدارة الفحوصات ورفع التقارير</span>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <button class="btn" onclick="goHome()">🏠 الصفحة الرئيسية</button>
+      <button class="btn" onclick="toggleTheme()">🌙 / 🔆 تبديل الوضع</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <section>
+    <h2>📋 طلبات الأشعة الحالية</h2>
+    <table id="radiologyTable">
+      <thead>
+        <tr>
+          <th>رقم الطلب</th>
+          <th>اسم المريض</th>
+          <th>نوع الفحص</th>
+          <th>تاريخ الطلب</th>
+          <th>حالة الطلب</th>
+          <th>التقارير والصور</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- سيتم ملئ الجدول ديناميكياً -->
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>➕ طلب فحص أشعة جديد</h2>
+    <form id="radiologyForm" enctype="multipart/form-data" novalidate>
+      <div class="form-group">
+        <label for="patientName">اسم المريض:</label>
+        <input type="text" id="patientName" placeholder="أدخل اسم المريض" required />
+      </div>
+      <div class="form-group">
+        <label for="testType">نوع الفحص:</label>
+        <select id="testType" required>
+          <option value="" disabled selected>اختر نوع الفحص</option>
+          <option value="X-Ray">أشعة إكس (X-Ray)</option>
+          <option value="CT">التصوير المقطعي (CT)</option>
+          <option value="MRI">الرنين المغناطيسي (MRI)</option>
+          <option value="Ultrasound">الموجات فوق الصوتية (Ultrasound)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="requestDate">تاريخ الطلب:</label>
+        <input type="date" id="requestDate" required />
+      </div>
+      <div class="form-group">
+        <label for="filesUpload">رفع الصور والتقارير:</label>
+        <input type="file" id="filesUpload" accept="image/*,application/pdf" multiple />
+      </div>
+
+      <div class="uploaded-files" id="uploadedFilesPreview"></div>
+
+      <button type="submit" class="submit-btn">إرسال الطلب</button>
+      <p class="message" id="successMessage" style="display:none;">تم إرسال الطلب بنجاح!</p>
+    </form>
+  </section>
+
+</div>
+
+<script>
+  // بيانات تجريبية لطلبات الأشعة
+  const radiologyRequests = [
+    {id: 301, patient: "محمد عبد الله", test: "X-Ray", date: "2025-08-25", status: "معلقة", files: []},
+    {id: 302, patient: "سارة كريم", test: "MRI", date: "2025-08-26", status: "تمت", files: ["report1.pdf"]},
+    {id: 303, patient: "علي محمود", test: "CT", date: "2025-08-27", status: "معلقة", files: []},
+  ];
+
+  const tableBody = document.querySelector("#radiologyTable tbody");
+  const form = document.getElementById("radiologyForm");
+  const uploadedFilesPreview = document.getElementById("uploadedFilesPreview");
+  const successMessage = document.getElementById("successMessage");
+
+  // عرض الطلبات في الجدول
+  function renderTable() {
+    tableBody.innerHTML = "";
+    radiologyRequests.forEach(req => {
+      const filesCount = req.files.length;
+      let filesDisplay = filesCount === 0 ? "-" : "";
+
+      if(filesCount > 0){
+        filesDisplay = req.files.map(f => {
+          const ext = f.split('.').pop().toLowerCase();
+          if(ext === 'pdf') return `<a href="#" title="فتح ${f}" target="_blank" style="color:#007f91; text-decoration: underline;">📄 تقرير</a>`;
+          else return `<img src="#" alt="صورة ${f}" title="${f}" />`;
+        }).join(' ');
+      }
+
+      const statusClass = req.status === "معلقة" ? "status-pending" : "status-done";
+
+      const row = `
+        <tr>
+          <td>${req.id}</td>
+          <td>${req.patient}</td>
+          <td>${req.test}</td>
+          <td>${req.date}</td>
+          <td class="${statusClass}">${req.status}</td>
+          <td>${filesDisplay}</td>
+        </tr>
+      `;
+      tableBody.insertAdjacentHTML('beforeend', row);
+    });
+  }
+
+  // معاينة الملفات المرفوعة قبل الإرسال
+  document.getElementById("filesUpload").addEventListener("change", function() {
+    uploadedFilesPreview.innerHTML = "";
+    const files = this.files;
+
+    if(files.length === 0) return;
+
+    Array.from(files).forEach(file => {
+      const fileType = file.type;
+      if(fileType.startsWith("image/")){
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.alt = file.name;
+          uploadedFilesPreview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        // للملفات غير الصور، عرض أيقونة أو اسم الملف فقط
+        const icon = document.createElement("p");
+        icon.textContent = `📄 ${file.name}`;
+        icon.style.fontWeight = "600";
+        icon.style.color = "#555";
+        uploadedFilesPreview.appendChild(icon);
+      }
+    });
+  });
+
+  // إرسال الطلب الجديد
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const patientName = document.getElementById("patientName").value.trim();
+    const testType = document.getElementById("testType").value;
+    const requestDate = document.getElementById("requestDate").value;
+    const files = document.getElementById("filesUpload").files;
+
+    if(!patientName || !testType || !requestDate){
+      alert("يرجى ملء جميع الحقول المطلوبة.");
+      return;
+    }
+
+    const newId = radiologyRequests.length > 0 ? radiologyRequests[radiologyRequests.length - 1].id + 1 : 300;
+
+    // تحويل أسماء الملفات إلى مصفوفة نصية (في النظام الحقيقي ستكون رفع ملفات حقيقية)
+    const fileNames = Array.from(files).map(f => f.name);
+
+    // إضافة الطلب الجديد إلى المصفوفة
+    radiologyRequests.push({
+      id: newId,
+      patient: patientName,
+      test: testType,
+      date: requestDate,
+      status: "معلقة",
+      files: fileNames
+    });
+
+    // تحديث الجدول
+    renderTable();
+
+    // إعادة تعيين النموذج والواجهة
+    form.reset();
+    uploadedFilesPreview.innerHTML = "";
+    successMessage.style.display = "block";
+
+    // إخفاء رسالة النجاح بعد 3 ثواني
+    setTimeout(() => {
+      successMessage.style.display = "none";
+    }, 3000);
+  });
+
+  // عرض الطلبات عند تحميل الصفحة
+  renderTable();
+
+
+
+  // زر العودة للصفحة الرئيسية
+function goHome() {
+  window.location.href = "index.html"; // غيّر هذا المسار حسب اسم صفحتك الرئيسية
+}
+
+// تبديل الوضع الليلي والنهاري
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+}
+
+</script>
+
+</body>
+</html>

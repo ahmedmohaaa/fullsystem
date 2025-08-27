@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>قسم المختبر - إدارة طلبات الفحوصات</title>
+  <style>
+    :root {
+      --bg-color: #f9f9f9;
+      --text-color: #222;
+      --primary-color: #007f91;
+      --secondary-color: #0a9396;
+      --success-color: #2a9d8f;
+      --danger-color: #e76f51;
+      --input-bg: #fff;
+      --card-bg: #fff;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      direction: rtl;
+    }
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+      animation: fadeInUp 1s ease forwards;
+    }
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-size: 24px;
+      border-right: 5px solid var(--primary-color);
+      padding-right: 12px;
+      font-weight: 600;
+    }
+    section {
+      margin-bottom: 45px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 14px 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 700;
+    }
+    tbody tr:hover {
+      background-color: #e0f7fa;
+    }
+    .btn {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 8px;
+      display: inline-block;
+      user-select: none;
+    }
+    .btn:hover {
+      background-color: var(--primary-color);
+    }
+    .input-group {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    label {
+      flex: 1 0 120px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    input[type="text"], input[type="number"], select {
+      flex: 2 0 200px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background-color: var(--input-bg);
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px var(--primary-color);
+    }
+    .result-added {
+      color: var(--success-color);
+      margin-top: 12px;
+      font-weight: 700;
+      animation: fadeIn 1s ease forwards;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .search-box {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box input {
+      width: 250px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px var(--primary-color);
+      outline: none;
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 16px;
+      color: #777;
+    }
+    /* الوضع الليلي */
+body.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}
+body.dark-mode header {
+  background-color: #1e1e1e;
+}
+body.dark-mode .container {
+  background-color: #1c1c1c;
+}
+body.dark-mode table th {
+  background-color: #333;
+}
+body.dark-mode table td {
+  background-color: #222;
+  color: #eee;
+}
+body.dark-mode input, 
+body.dark-mode select {
+  background-color: #2a2a2a;
+  color: #fff;
+  border: 1px solid #555;
+}
+body.dark-mode .btn {
+  background-color: #444;
+  color: #fff;
+}
+.btn.dark {
+  background-color: #444;
+  color: #fff;
+}
+
+    @media(max-width: 768px){
+      .input-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      label, input, select {
+        flex: 1 0 100%;
+      }
+      .container {
+        padding: 20px;
+        margin: 20px;
+      }
+      .search-box {
+        justify-content: center;
+      }
+      .search-box input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <span>إدارة طلبات الفحوصات - قسم المختبر</span>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <button class="btn" onclick="goHome()">🏠 الصفحة الرئيسية</button>
+      <button class="btn" onclick="toggleTheme()">🌙/🔆 تبديل الوضع</button>
+    </div>
+  </div>
+</header>
+
+
+<div class="container">
+
+  <section>
+    <div class="section-title">
+      <h2>📋 طلبات الفحوصات المرسلة من الأطباء</h2>
+      <button class="btn" onclick="refreshRequests()">🔄 تحديث القائمة</button>
+    </div>
+
+    <div class="search-box">
+      <label for="searchPatient">🔍 ابحث باسم المريض:</label>
+      <input type="text" id="searchPatient" placeholder="أدخل اسم المريض للبحث..." oninput="filterRequests()" />
+    </div>
+
+    <table id="requestsTable">
+      <thead>
+        <tr>
+          <th>رقم الطلب</th>
+          <th>اسم المريض</th>
+          <th>الفحص المطلوب</th>
+          <th>تاريخ الطلب</th>
+          <th>حالة الطلب</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- سيتم تعبئة الصفوف جافاسكريبت -->
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🖊️ إدخال نتائج الفحوصات</h2>
+    <form id="resultForm">
+      <div class="input-group">
+        <label for="requestId">اختر رقم الطلب:</label>
+        <select id="requestId" required>
+          <option value="" disabled selected>اختر طلباً</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="resultText">نتيجة الفحص:</label>
+        <input type="text" id="resultText" placeholder="أدخل نتيجة الفحص هنا" required />
+      </div>
+      <button type="submit" class="btn">حفظ النتيجة</button>
+      <p id="successMsg" class="result-added" style="display:none;">تم حفظ النتيجة بنجاح!</p>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 العيادة الطبية - جميع الحقوق محفوظة
+</footer>
+
+<script>
+  // بيانات تجريبية لطلبات الفحوصات
+  const requests = [
+    {id: 101, patient: "محمد علي", test: "تحليل دم شامل", date: "2025-09-01", status: "معلقة"},
+    {id: 102, patient: "سارة محمد", test: "تحاليل وظائف الكبد", date: "2025-09-02", status: "معلقة"},
+    {id: 103, patient: "علي حسن", test: "فحص سكر الدم", date: "2025-09-02", status: "معلقة"},
+    {id: 104, patient: "ندى يوسف", test: "تحاليل البول", date: "2025-09-03", status: "تمت"},
+  ];
+
+  const requestsTableBody = document.querySelector("#requestsTable tbody");
+  const requestSelect = document.getElementById("requestId");
+  const resultForm = document.getElementById("resultForm");
+  const successMsg = document.getElementById("successMsg");
+  const searchInput = document.getElementById("searchPatient");
+
+  let filteredRequests = [...requests]; // نسخة قابلة للفلترة
+
+  // عرض الطلبات في الجدول
+  function renderRequests() {
+    requestsTableBody.innerHTML = "";
+    requestSelect.innerHTML = '<option value="" disabled selected>اختر طلباً</option>';
+
+    filteredRequests.forEach(req => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${req.id}</td>
+        <td>${req.patient}</td>
+        <td>${req.test}</td>
+        <td>${req.date}</td>
+        <td>${req.status}</td>
+        <td>
+          ${req.status === "معلقة" 
+            ? `<button class="btn" onclick="selectRequest(${req.id})">إدخال النتيجة</button>` 
+            : `<span style="color: green; font-weight: 600;">مغلقة</span>`
+          }
+        </td>
+      `;
+
+      requestsTableBody.appendChild(row);
+
+      if(req.status === "معلقة"){
+        const option = document.createElement("option");
+        option.value = req.id;
+        option.textContent = `#${req.id} - ${req.patient} (${req.test})`;
+        requestSelect.appendChild(option);
+      }
+    });
+  }
+
+  // تحديث القائمة كاملة مع إعادة تعيين الفلتر
+  function refreshRequests() {
+    filteredRequests = [...requests];
+    searchInput.value = "";
+    renderRequests();
+    successMsg.style.display = "none";
+    resultForm.reset();
+  }
+
+  // فلترة الطلبات بناء على البحث
+  function filterRequests() {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+      filteredRequests = [...requests];
+    } else {
+      filteredRequests = requests.filter(req =>
+        req.patient.toLowerCase().includes(query)
+      );
+    }
+    renderRequests();
+  }
+
+  // اختيار طلب من الجدول
+  function selectRequest(id) {
+    requestSelect.value = id;
+    window.scrollTo({
+      top: resultForm.offsetTop,
+      behavior: "smooth"
+    });
+  }
+
+  // حفظ نتيجة الفحص
+  resultForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const id = Number(requestSelect.value);
+    const result = document.getElementById("resultText").value.trim();
+
+    if(!id || !result) return alert("يرجى اختيار طلب وإدخال النتيجة");
+
+    // تحديث الحالة في البيانات التجريبية
+    const reqIndex = requests.findIndex(r => r.id === id);
+    if(reqIndex !== -1){
+      requests[reqIndex].status = "تمت";
+      requests[reqIndex].result = result;
+
+      // تحديث الفلترة الحالية أيضاً
+      filterRequests();
+
+      successMsg.style.display = "block";
+      resultForm.reset();
+    }
+  });
+
+  // أول تحميل
+  renderRequests();
+
+
+  function goHome() {
+  window.location.href = "index.html"; // غير الرابط حسب اسم صفحتك الرئيسية
+}
+
+// الوضع الليلي/النهاري
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+
+  // تغيير الزر حسب الوضع
+  const btns = document.querySelectorAll(".btn");
+  btns.forEach(btn => {
+    btn.classList.toggle("dark");
+  });
+}
+</script>
+
+</body>
+</html>

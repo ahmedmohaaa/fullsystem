@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المحاسبة والتأمين - إدارة الفواتير والتقارير</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    :root {
+      --primary-color: #007f91;
+      --secondary-color: #0a9396;
+      --success-color: #2a9d8f;
+      --danger-color: #e76f51;
+      --bg-color: #f9fafb;
+      --card-bg: #fff;
+      --text-color: #222;
+      --input-bg: #fff;
+      --border-color: #ddd;
+      --shadow-color: rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: 0 3px 15px var(--shadow-color);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 30px 40px;
+      background-color: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px var(--shadow-color);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-size: 28px;
+      margin-bottom: 20px;
+      border-right: 6px solid var(--primary-color);
+      padding-right: 15px;
+      font-weight: 700;
+    }
+
+    /* النموذج */
+    form {
+      background: #e8f1f2;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px var(--shadow-color);
+      margin-bottom: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      flex: 1 0 180px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      flex: 2 0 320px;
+      padding: 12px 14px;
+      font-size: 17px;
+      border-radius: 8px;
+      border: 1.8px solid var(--border-color);
+      background-color: var(--input-bg);
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 10px var(--primary-color);
+    }
+
+    button.submit-btn {
+      background-color: var(--secondary-color);
+      color: white;
+      font-weight: 700;
+      padding: 15px 40px;
+      font-size: 19px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.35s ease;
+      margin-top: 10px;
+      display: block;
+      margin-left: auto;
+    }
+
+    button.submit-btn:hover {
+      background-color: var(--primary-color);
+    }
+
+    /* جدول الفواتير */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 5px 15px var(--shadow-color);
+    }
+
+    th, td {
+      padding: 15px 12px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 17px;
+      transition: background-color 0.3s ease;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 700;
+    }
+
+    tbody tr:hover {
+      background-color: #d0f0f4;
+    }
+
+    /* حالة الفاتورة */
+    .type-cash {
+      background-color: #34a853;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .type-insurance {
+      background-color: #fbbc04;
+      color: #222;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    /* التقارير المالية */
+    .reports {
+      display: flex;
+      gap: 40px;
+      margin-top: 45px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .report-card {
+      background: var(--secondary-color);
+      color: white;
+      flex: 1 1 280px;
+      padding: 30px 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px var(--shadow-color);
+      text-align: center;
+      font-weight: 700;
+      font-size: 22px;
+      user-select: none;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+
+    .report-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 30px var(--shadow-color);
+    }
+
+    .report-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    /* رسالة نجاح */
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--success-color);
+      animation: fadeIn 1s ease forwards;
+      text-align: center;
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(60px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+/* أزرار الهيدر */
+.btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn:hover {
+  background-color: var(--primary-color);
+}
+
+/* الوضع الليلي */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+body.dark-mode header {
+  background-color: #1e1e1e;
+}
+body.dark-mode main {
+  background-color: #1f1f1f;
+}
+body.dark-mode form {
+  background-color: #2a2a2a;
+}
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode th {
+  background-color: #333;
+}
+body.dark-mode td {
+  background-color: #2a2a2a;
+  color: #eee;
+}
+body.dark-mode .submit-btn,
+body.dark-mode .btn {
+  background-color: #444 !important;
+  color: #fff;
+}
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      main {
+        padding: 20px 25px;
+        margin: 20px;
+      }
+
+      .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      label, input, select {
+        flex: 1 0 100%;
+      }
+
+      .reports {
+        flex-direction: column;
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <span>المحاسبة والتأمين - إدارة الفواتير والتقارير المالية</span>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <button class="btn" onclick="goHome()">🏠 الصفحة الرئيسية</button>
+      <button class="btn" onclick="toggleTheme()">🌙 / 🔆 تبديل الوضع</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>➕ إضافة فاتورة جديدة</h2>
+    <form id="invoiceForm" novalidate>
+      <div class="form-group">
+        <label for="invoiceType">نوع الفاتورة:</label>
+        <select id="invoiceType" required>
+          <option value="" disabled selected>اختر نوع الفاتورة</option>
+          <option value="نقدي">نقدي</option>
+          <option value="تأميني">تأميني</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="patientName">اسم المريض:</label>
+        <input type="text" id="patientName" placeholder="أدخل اسم المريض" required />
+      </div>
+      <div class="form-group">
+        <label for="invoiceAmount">المبلغ (بالريال):</label>
+        <input type="number" id="invoiceAmount" min="0" step="0.01" placeholder="مثال: 250.00" required />
+      </div>
+      <div class="form-group">
+        <label for="invoiceDate">تاريخ الفاتورة:</label>
+        <input type="date" id="invoiceDate" required />
+      </div>
+
+      <button type="submit" class="submit-btn">إضافة الفاتورة</button>
+      <p class="message" id="successMessage" style="display:none;">تمت إضافة الفاتورة بنجاح!</p>
+    </form>
+  </section>
+
+  <section>
+    <h2>📋 قائمة الفواتير</h2>
+    <table id="invoicesTable">
+      <thead>
+        <tr>
+          <th>رقم الفاتورة</th>
+          <th>نوع الفاتورة</th>
+          <th>اسم المريض</th>
+          <th>المبلغ (ريال)</th>
+          <th>تاريخ الفاتورة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- سيتم ملئ الجدول ديناميكياً -->
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>📊 تقارير مالية ملخصة</h2>
+    <div class="reports">
+      <div class="report-card" id="totalCash">
+        <div class="report-title">إجمالي الفواتير النقدية</div>
+        <div id="cashAmount">0 ريال</div>
+      </div>
+      <div class="report-card" id="totalInsurance">
+        <div class="report-title">إجمالي الفواتير التأمينية</div>
+        <div id="insuranceAmount">0 ريال</div>
+      </div>
+      <div class="report-card" id="totalAmount">
+        <div class="report-title">الإجمالي الكلي</div>
+        <div id="grandTotal">0 ريال</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const invoiceForm = document.getElementById("invoiceForm");
+  const invoicesTableBody = document.querySelector("#invoicesTable tbody");
+  const successMessage = document.getElementById("successMessage");
+
+  // بيانات الفواتير - مبدئياً فارغة
+  let invoices = [];
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    if (isNaN(d)) return "";
+    return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function renderInvoices() {
+    invoicesTableBody.innerHTML = "";
+    invoices.forEach((inv, idx) => {
+      const typeClass = inv.type === "نقدي" ? "type-cash" : "type-insurance";
+      const row = `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><span class="${typeClass}">${inv.type}</span></td>
+          <td>${inv.patient}</td>
+          <td>${inv.amount.toFixed(2)}</td>
+          <td>${formatDate(inv.date)}</td>
+        </tr>
+      `;
+      invoicesTableBody.insertAdjacentHTML("beforeend", row);
+    });
+  }
+
+  function updateReports() {
+    const totalCash = invoices
+      .filter(inv => inv.type === "نقدي")
+      .reduce((acc, cur) => acc + cur.amount, 0);
+
+    const totalInsurance = invoices
+      .filter(inv => inv.type === "تأميني")
+      .reduce((acc, cur) => acc + cur.amount, 0);
+
+    const grandTotal = totalCash + totalInsurance;
+
+    document.getElementById("cashAmount").textContent = totalCash.toFixed(2) + " ريال";
+    document.getElementById("insuranceAmount").textContent = totalInsurance.toFixed(2) + " ريال";
+    document.getElementById("grandTotal").textContent = grandTotal.toFixed(2) + " ريال";
+  }
+
+  invoiceForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const type = document.getElementById("invoiceType").value;
+    const patient = document.getElementById("patientName").value.trim();
+    const amount = parseFloat(document.getElementById("invoiceAmount").value);
+    const date = document.getElementById("invoiceDate").value;
+
+    // التحقق من البيانات
+    if (!type || !patient || isNaN(amount) || amount <= 0 || !date) {
+      alert("الرجاء ملء جميع الحقول بشكل صحيح.");
+      return;
+    }
+
+    // إضافة الفاتورة للمصفوفة
+    invoices.push({ type, patient, amount, date });
+
+    // تحديث الجدول والتقارير
+    renderInvoices();
+    updateReports();
+
+    // إعادة تعيين النموذج وإظهار رسالة النجاح
+    invoiceForm.reset();
+    successMessage.style.display = "block";
+
+    // إخفاء الرسالة بعد 3 ثواني
+    setTimeout(() => {
+      successMessage.style.display = "none";
+    }, 3000);
+  });
+
+  // بداية - لا بيانات معروضة
+  renderInvoices();
+  updateReports();
+
+  // زر العودة للصفحة الرئيسية
+function goHome() {
+  window.location.href = "index.html"; // غيّر المسار إذا كانت صفحتك الرئيسية مختلفة
+}
+
+// تبديل الوضع الليلي/النهاري
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+}
+
+</script>
+
+</body>
+</html>

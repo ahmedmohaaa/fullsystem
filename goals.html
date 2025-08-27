@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أهداف المشروع</title>
+  <style>
+    :root {
+      --bg-color: #f0f0f0;
+      --text-color: #000;
+      --card-bg: #fff;
+      --primary-color: #007f91;
+      --secondary-color: #0a9396;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --primary-color: #0a9396;
+      --secondary-color: #94d2bd;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 30px;
+      background-color: var(--card-bg);
+    }
+
+    .top-controls button {
+      background-color: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .top-controls button:hover {
+      background-color: var(--primary-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    ul {
+      font-size: 18px;
+      line-height: 2;
+      padding-right: 20px;
+    }
+
+    ul li::marker {
+      color: var(--primary-color);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 40px;
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .back-button:hover {
+      background-color: var(--primary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 16px;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      .top-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>أهداف المشروع</h1>
+  </header>
+
+  <div class="top-controls">
+    <button onclick="toggleMode()">🌓 الوضع الليلي / النهاري</button>
+    <a href="index.html" class="back-button">🏠 العودة إلى الصفحة الرئيسية</a>
+  </div>
+
+  <div class="container">
+    <h2>ما هي أهداف هذا المشروع؟</h2>
+    <p>
+      يهدف هذا المشروع إلى تطوير وتشغيل نظام طبي متكامل يخدم كافة أقسام العيادة بطريقة رقمية احترافية، تسهم في تحسين جودة الرعاية الصحية، ورفع كفاءة العمل الإداري والفني. يشمل النظام ملفات المرضى، المختبر، الأشعة، المواعيد، المحاسبة، الصيدلية، وإدارة الموارد.
+    </p>
+
+    <h2>أهداف المشروع التفصيلية:</h2>
+    <ul>
+      <li>توفير نظام إدارة طبية موحد لكل أقسام العيادة.</li>
+      <li>تسهيل الوصول السريع إلى ملفات المرضى وتاريخهم الطبي.</li>
+      <li>تحسين التنسيق بين الأطباء، المختبر، والأشعة.</li>
+      <li>تقليل الاعتماد على الأعمال الورقية وتوفير الوقت.</li>
+      <li>رفع مستوى الأمان في حفظ البيانات وسرية معلومات المرضى.</li>
+      <li>تحقيق التكامل بين الأجهزة الطبية (مختبر وأشعة) والنظام.</li>
+      <li>تسهيل العمليات المالية والفوترة (نقدي وتأمين).</li>
+      <li>إدارة المخزون الدوائي والربط مع وصفات الأطباء.</li>
+      <li>إعداد تقارير طبية وإدارية وإحصائية تساعد الإدارة في اتخاذ القرار.</li>
+      <li>تقديم واجهة استخدام مرنة وسهلة، متعددة اللغات (عربي / إنجليزي).</li>
+      <li>تقليل الأخطاء البشرية وتحسين دقة وسرعة الخدمة الطبية.</li>
+      <li>إمكانية التوسع مستقبلاً في الربط مع أنظمة التأمين أو المستشفيات.</li>
+    </ul>
+  </div>
+
+  <footer>
+    © 2025 العيادة الطبية - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+</body>
+</html>

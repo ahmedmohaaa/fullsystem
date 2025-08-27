@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الصيدلية - إدارة الأدوية والمخزون والصرف</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #16a085;
+      --accent-color: #27ae60;
+      --danger-color: #e74c3c;
+      --bg-color: #ecf0f1;
+      --card-bg: #fff;
+      --text-color: #34495e;
+      --input-bg: #fff;
+      --border-color: #bdc3c7;
+      --shadow-color: rgba(0,0,0,0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 30px 20px;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 5px 15px var(--shadow-color);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 30px 40px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px var(--shadow-color);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--secondary-color);
+      border-right: 6px solid var(--secondary-color);
+      padding-right: 15px;
+      margin-bottom: 25px;
+    }
+
+    /* النموذج العام */
+    form {
+      background: #f7f9f9;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px var(--shadow-color);
+      margin-bottom: 45px;
+    }
+
+    .form-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      flex: 1 0 180px;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--primary-color);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      flex: 2 0 320px;
+      padding: 14px 16px;
+      font-size: 17px;
+      border-radius: 10px;
+      border: 1.8px solid var(--border-color);
+      background-color: var(--input-bg);
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--secondary-color);
+      outline: none;
+      box-shadow: 0 0 10px var(--secondary-color);
+    }
+
+    button {
+      background-color: var(--secondary-color);
+      color: white;
+      font-weight: 700;
+      padding: 15px 45px;
+      font-size: 19px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-left: auto;
+      display: block;
+    }
+
+    button:hover {
+      background-color: var(--accent-color);
+    }
+
+    /* جدول الأدوية */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 6px 18px var(--shadow-color);
+      margin-bottom: 50px;
+    }
+
+    th, td {
+      padding: 15px 12px;
+      border: 1px solid var(--border-color);
+      font-size: 17px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    th {
+      background-color: var(--secondary-color);
+      color: white;
+      font-weight: 700;
+    }
+
+    tbody tr:hover {
+      background-color: #d1f0e5;
+    }
+
+    /* حالة المخزون */
+    .stock-good {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    .stock-low {
+      background-color: #f39c12;
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    .stock-out {
+      background-color: var(--danger-color);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    /* رسالة النجاح */
+    .message {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-color);
+      text-align: center;
+      margin-bottom: 25px;
+      display: none;
+    }
+
+    /* رسالة الخطأ */
+    .error {
+      color: var(--danger-color);
+      font-weight: 700;
+      font-size: 17px;
+      margin-top: -10px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+/* أزرار الهيدر */
+.btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn:hover {
+  background-color: var(--accent-color);
+}
+
+/* الوضع الليلي */
+body.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+body.dark-mode header {
+  background-color: #1c1c1c;
+}
+body.dark-mode main {
+  background-color: #1f1f1f;
+}
+body.dark-mode form {
+  background-color: #262626;
+}
+body.dark-mode input,
+body.dark-mode select {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+body.dark-mode th {
+  background-color: #333;
+}
+body.dark-mode td {
+  background-color: #262626;
+  color: #eee;
+}
+body.dark-mode .stock-good,
+body.dark-mode .stock-low,
+body.dark-mode .stock-out {
+  filter: brightness(1.1);
+}
+body.dark-mode button,
+body.dark-mode .btn {
+  background-color: #444 !important;
+  color: #fff;
+}
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      main {
+        padding: 25px 20px;
+        margin: 20px;
+      }
+
+      .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      label, input, select {
+        flex: 1 0 100%;
+      }
+
+      button {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <span>الصيدلية - إدارة الأدوية والمخزون والصرف</span>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <button class="btn" onclick="goHome()">🏠 الصفحة الرئيسية</button>
+      <button class="btn" onclick="toggleTheme()">🌙 / 🔆 تبديل الوضع</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- نموذج إضافة / تحديث دواء -->
+  <section>
+    <h2>➕ إضافة دواء أو تحديث المخزون</h2>
+    <form id="addDrugForm" novalidate>
+      <div class="form-group">
+        <label for="drugName">اسم الدواء:</label>
+        <input type="text" id="drugName" placeholder="أدخل اسم الدواء" required />
+      </div>
+      <div class="form-group">
+        <label for="drugQuantity">كمية المخزون:</label>
+        <input type="number" id="drugQuantity" min="0" placeholder="مثال: 100" required />
+      </div>
+      <button type="submit">إضافة / تحديث</button>
+    </form>
+    <p class="message" id="addDrugMessage">تمت إضافة / تحديث الدواء بنجاح!</p>
+  </section>
+
+  <!-- جدول الأدوية -->
+  <section>
+    <h2>📋 قائمة الأدوية والمخزون</h2>
+    <table id="drugsTable">
+      <thead>
+        <tr>
+          <th>رقم</th>
+          <th>اسم الدواء</th>
+          <th>المخزون</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- يتم تعبئته ديناميكياً -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- نموذج صرف الدواء -->
+  <section>
+    <h2>💊 صرف دواء بناءً على وصفة الطبيب</h2>
+    <form id="dispenseForm" novalidate>
+      <div class="form-group">
+        <label for="selectDrug">اختر الدواء:</label>
+        <select id="selectDrug" required>
+          <option value="" disabled selected>اختر دواء</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="prescriptionPatient">اسم المريض:</label>
+        <input type="text" id="prescriptionPatient" placeholder="أدخل اسم المريض" required />
+      </div>
+      <div class="form-group">
+        <label for="dispenseQuantity">الكمية المطلوبة:</label>
+        <input type="number" id="dispenseQuantity" min="1" placeholder="مثال: 5" required />
+      </div>
+      <button type="submit">صرف الدواء</button>
+    </form>
+    <p class="message" id="dispenseMessage"></p>
+    <p class="error" id="dispenseError"></p>
+  </section>
+</main>
+
+<script>
+  const addDrugForm = document.getElementById('addDrugForm');
+  const drugsTableBody = document.querySelector('#drugsTable tbody');
+  const addDrugMessage = document.getElementById('addDrugMessage');
+  const selectDrug = document.getElementById('selectDrug');
+
+  const dispenseForm = document.getElementById('dispenseForm');
+  const dispenseMessage = document.getElementById('dispenseMessage');
+  const dispenseError = document.getElementById('dispenseError');
+
+  // قائمة الأدوية مع المخزون
+  let drugs = [];
+
+  // تحديث جدول الأدوية
+  function renderDrugs() {
+    drugsTableBody.innerHTML = '';
+    selectDrug.innerHTML = '<option value="" disabled selected>اختر دواء</option>';
+
+    drugs.forEach((drug, index) => {
+      // تحديد حالة المخزون
+      let stockClass = 'stock-good';
+      if (drug.quantity === 0) stockClass = 'stock-out';
+      else if (drug.quantity <= 10) stockClass = 'stock-low';
+
+      const row = `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${drug.name}</td>
+          <td><span class="${stockClass}">${drug.quantity}</span></td>
+        </tr>
+      `;
+
+      drugsTableBody.insertAdjacentHTML('beforeend', row);
+
+      // تحديث قائمة اختيار الصرف
+      selectDrug.insertAdjacentHTML('beforeend', `<option value="${drug.name}">${drug.name}</option>`);
+    });
+  }
+
+  // إضافة أو تحديث دواء
+  addDrugForm.addEventListener('submit', e => {
+    e.preventDefault();
+    addDrugMessage.style.display = 'none';
+
+    const name = document.getElementById('drugName').value.trim();
+    const quantity = parseInt(document.getElementById('drugQuantity').value);
+
+    if (!name || isNaN(quantity) || quantity < 0) {
+      alert('الرجاء إدخال اسم الدواء وكمية صحيحة (صفر أو أكثر).');
+      return;
+    }
+
+    // البحث إذا الدواء موجود مسبقاً لتحديث الكمية
+    const existingIndex = drugs.findIndex(d => d.name.toLowerCase() === name.toLowerCase());
+    if (existingIndex !== -1) {
+      drugs[existingIndex].quantity = quantity;
+    } else {
+      drugs.push({ name, quantity });
+    }
+
+    renderDrugs();
+    addDrugForm.reset();
+    addDrugMessage.style.display = 'block';
+
+    setTimeout(() => {
+      addDrugMessage.style.display = 'none';
+    }, 3500);
+  });
+
+  // صرف دواء بناءً على الوصفة
+  dispenseForm.addEventListener('submit', e => {
+    e.preventDefault();
+    dispenseMessage.style.display = 'none';
+    dispenseError.style.display = 'none';
+    dispenseMessage.textContent = '';
+    dispenseError.textContent = '';
+
+    const selectedDrugName = selectDrug.value;
+    const patientName = document.getElementById('prescriptionPatient').value.trim();
+    const requestedQty = parseInt(document.getElementById('dispenseQuantity').value);
+
+    if (!selectedDrugName) {
+      dispenseError.textContent = 'الرجاء اختيار دواء.';
+      dispenseError.style.display = 'block';
+      return;
+    }
+    if (!patientName) {
+      dispenseError.textContent = 'الرجاء إدخال اسم المريض.';
+      dispenseError.style.display = 'block';
+      return;
+    }
+    if (isNaN(requestedQty) || requestedQty <= 0) {
+      dispenseError.textContent = 'الرجاء إدخال كمية صحيحة أكبر من صفر.';
+      dispenseError.style.display = 'block';
+      return;
+    }
+
+    // البحث عن الدواء
+    const drugIndex = drugs.findIndex(d => d.name === selectedDrugName);
+    if (drugIndex === -1) {
+      dispenseError.textContent = 'هذا الدواء غير متوفر في الصيدلية.';
+      dispenseError.style.display = 'block';
+      return;
+    }
+
+    if (drugs[drugIndex].quantity < requestedQty) {
+      dispenseError.textContent = `كمية الدواء المتوفرة (${drugs[drugIndex].quantity}) أقل من المطلوبة (${requestedQty}).`;
+      dispenseError.style.display = 'block';
+      return;
+    }
+
+    // خصم الكمية من المخزون
+    drugs[drugIndex].quantity -= requestedQty;
+
+    renderDrugs();
+
+    dispenseMessage.textContent = `تم صرف ${requestedQty} من دواء "${selectedDrugName}" للمريض "${patientName}" بنجاح.`;
+    dispenseMessage.style.display = 'block';
+
+    dispenseForm.reset();
+
+    setTimeout(() => {
+      dispenseMessage.style.display = 'none';
+    }, 5000);
+  });
+
+  // بداية الصفحة: لا أدوية موجودة، يمكن تزويد مثلاً ببعض الأدوية الافتراضية لو تحب
+  renderDrugs();
+  // زر العودة للصفحة الرئيسية
+function goHome() {
+  window.location.href = "index.html"; // غيّر الرابط حسب اسم الصفحة الرئيسية لديك
+}
+
+// تبديل الوضع الليلي / النهاري
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+}
+
+</script>
+
+</body>
+</html>
